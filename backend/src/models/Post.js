@@ -144,15 +144,13 @@ postSchema.index({ commentsCount: -1, createdAt: -1 });
 postSchema.index({ author: 1, createdAt: -1 });
 
 // Enforce rule: text OR image is required, not both
-postSchema.pre('validate', function requireTextOrImage(next) {
+postSchema.pre('validate', function requireTextOrImage() {
   const hasText = Boolean(this.text && this.text.trim().length > 0);
   const hasImage = Boolean(this.imageUrl && this.imageUrl.trim().length > 0);
 
   if (!hasText && !hasImage) {
     this.invalidate('text', 'A post must contain text, an image, or both.');
   }
-
-  return next();
 });
 
 const Post = mongoose.model('Post', postSchema);
