@@ -1,0 +1,182 @@
+/* Global design tokens & utility styles (Basic CSS — NO TailwindCSS) */
+:root {
+  --brand-blue: #0a74ff;
+  --brand-blue-dark: #005ad6;
+  --brand-blue-soft: rgba(10, 116, 255, 0.1);
+  --brand-gradient: linear-gradient(135deg, #1b4fd8 0%, #2563eb 55%, #3b82f6 100%);
+  --accent-green: #16a34a;
+  --accent-red: #ef4444;
+  --tip-bg: #fefce8;
+  --tip-border: #fde68a;
+  --tip-text: #92400e;
+
+  --bg-page: #f3f6fa;
+  --bg-card: #ffffff;
+  --bg-muted: #f1f5f9;
+  --border-subtle: #e5e9f0;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-tertiary: #94a3b8;
+  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --bottom-nav-height: 66px;
+  --topbar-height: 68px;
+}
+
+[data-theme='dark'] {
+  --brand-blue: #3b82f6;
+  --brand-blue-dark: #2563eb;
+  --brand-blue-soft: rgba(59, 130, 246, 0.16);
+  --tip-bg: rgba(245, 158, 11, 0.12);
+  --tip-border: rgba(245, 158, 11, 0.3);
+  --tip-text: #fcd34d;
+
+  --bg-page: #0b1120;
+  --bg-card: #111827;
+  --bg-muted: #1e293b;
+  --border-subtle: #1f2937;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 8px 26px rgba(0, 0, 0, 0.48);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.5);
+}
+
+/* Hide horizontal scrollbar on filter pill strip while keeping touch scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Shared card polish inspired by TaskPlanet */
+.tp-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.tp-card-hover:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Heart bounce animation on like toggle */
+@keyframes likePop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.32);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.like-pop {
+  animation: likePop 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Subtle fade-in for newly inserted posts and comments */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-slide-in {
+  animation: fadeSlideIn 0.25s ease-out;
+}
+
+/* Responsive layout container */
+.app-shell-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 660px) 280px;
+  gap: 24px;
+  justify-content: center;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+}
+
+@media (max-width: 1120px) {
+  .app-shell-grid {
+    grid-template-columns: 200px minmax(0, 1fr);
+    max-width: 920px;
+  }
+  .right-panel-col {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .app-shell-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 680px;
+    padding: 14px 12px calc(var(--bottom-nav-height) + 28px);
+    gap: 16px;
+  }
+  .sidebar-nav-col {
+    display: none;
+  }
+}
