@@ -126,7 +126,7 @@ export function usePosts({ filterTab = 'all', search = '', fixedAuthor = '' } = 
   const loadMore = useCallback(() => {
     if (loadingMore || loading || !pagination.hasNextPage) return;
     loadPosts({ pageNumber: pagination.page + 1, append: true });
-  }, [loadMoreFlag(loadingMore, loading), pagination.hasNextPage, pagination.page, loadPosts]);
+  }, [loadingMore, loading, pagination.hasNextPage, pagination.page, loadPosts]);
 
   const refresh = useCallback(() => {
     loadPosts({ pageNumber: 1, append: false });
@@ -376,8 +376,4 @@ export function usePosts({ filterTab = 'all', search = '', fixedAuthor = '' } = 
     addComment,
     removeComment,
   };
-}
-
-function loadMoreFlag(loadingMore, loading) {
-  return loadingMore || loading;
 }

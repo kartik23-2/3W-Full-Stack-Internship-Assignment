@@ -360,7 +360,7 @@ const CreatePostCard = forwardRef(function CreatePostCard({ onCreatePost }, ref)
               }}
               aria-label="Attach image URL"
               sx={{
-                color: showUrlInput ? 'primary.main' : 'primary.main',
+                color: 'primary.main',
                 bgcolor: showUrlInput ? 'var(--brand-blue-soft)' : 'transparent',
               }}
             >

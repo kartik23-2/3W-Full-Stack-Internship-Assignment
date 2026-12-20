@@ -50,21 +50,31 @@ export function compressImageFile(file, maxDimension = 1280, quality = 0.8) {
         }
 
         ctx.drawImage(img, 0, 0, width, height);
-        canvas.toBlob(
-          (blob) => {
-            if (!blob || blob.size >= file.size) {
-              resolve(file);
-              return;
-            }
-            const compressed = new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), {
-              type: 'image/jpeg',
-              lastModified: Date.now(),
-            });
-            resolve(compressed);
-          },
-          'image/jpeg',
-          quality
-        );
+
+        const toCompressedFile = (targetQuality) =>
+          new Promise((res) => {
+            canvas.toBlob(
+              (blob) => res(blob),
+              'image/jpeg',
+              targetQuality
+            );
+          });
+
+        (async () => {
+          let blob = await toCompressedFile(quality);
+          if (blob && blob.size > 950 * 1024) {
+            blob = await toCompressedFile(0.6);
+          }
+          if (!blob || blob.size >= file.size) {
+            resolve(file);
+            return;
+          }
+          const compressed = new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), {
+            type: 'image/jpeg',
+            lastModified: Date.now(),
+          });
+          resolve(compressed);
+        })();
       };
       img.src = event.target.result;
     };
