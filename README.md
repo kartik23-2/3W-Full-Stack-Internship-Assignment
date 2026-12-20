@@ -2,6 +2,13 @@
 
 A clean, responsive full-stack social feed application inspired by the **TaskPlanet Social Page** — built with **React.js (Vite)**, **Material UI (MUI)**, **Basic CSS** *(no TailwindCSS)*, **Node.js + Express**, and **MongoDB Atlas** using **strictly two collections** (`users` and `posts`).
 
+## Live Deployment
+
+- **Frontend (Vercel):** https://3w-frontend-two.vercel.app
+- **Backend API (Render):** https://threew-backend-seuz.onrender.com
+- **API Health Check:** https://threew-backend-seuz.onrender.com/api/health
+- **Database:** MongoDB Atlas (`3w_social` — strictly `users` & `posts` collections)
+
 ---
 
 ## Features
